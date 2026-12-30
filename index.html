@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Media Interaktif</title>
+  <meta name="description" content="Katalog karya pembelajaran interaktif dan generator prompt untuk guru dan siswa SMK.">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <script>
+    // Dipasang sebelum CSS agar tema gelap tidak berkedip.
+    try { if (localStorage.getItem('portal_media_theme_v1') === '"dark"') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" onclick="document.getElementById('main').focus(); return false;">Lompat ke isi</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#katalog">
+        <strong data-school="portalTitle">Studio Media Interaktif</strong>
+        <span data-school="schoolName">SMK Tamansiswa Jetis Yogyakarta</span>
+      </a>
+      <nav id="nav" class="nav" aria-label="Utama">
+        <a href="#katalog">Katalog</a>
+        <a href="#studio">Studio Prompt</a>
+        <a href="#panduan">Panduan</a>
+      </nav>
+      <button id="theme-toggle" type="button" class="btn-icon" aria-label="Ganti tema">◐</button>
+      <button id="menu-toggle" type="button" class="btn-icon menu-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="container note">Portal ini memerlukan JavaScript. Aktifkan JavaScript di browser Anda.</p></noscript>
+
+    <section id="view-katalog">
+      <div class="hero">
+        <div class="container">
+          <p class="hero-badge"><i></i><i></i><i></i>Portal Karya &amp; Prompt Studio</p>
+          <h1 tabindex="-1">Belajar Lebih Hidup dengan Media Interaktif Buatan Sekolah</h1>
+          <p class="hero-sub">Jelajahi kumpulan game edukasi dan simulasi lintas jurusan, atau rakit prompt teknis kustom siap pakai untuk melahirkan media pembelajaran baru bersama AI.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#studio">Buka Studio Generator Prompt</a>
+            <button id="hero-browse" type="button" class="btn btn-outline">Jelajahi Katalog Media</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div id="catalog-tools" class="catalog-tools">
+          <h2 id="catalog-title" tabindex="-1">Katalog Media</h2>
+          <p id="catalog-error" class="warning" hidden>Data katalog gagal dimuat. Periksa <code>data/catalogData.js</code>; biasanya ada koma atau tanda kutip yang hilang.</p>
+          <div id="catalog-chips" class="chips" role="group" aria-label="Filter jurusan"></div>
+          <div class="filters">
+            <div class="field filter-search"><label for="catalog-search">Cari</label><input id="catalog-search" type="search" placeholder="Judul, mapel, atau pembuat" autocomplete="off"></div>
+            <div class="field"><label for="catalog-grade">Kelas</label><select id="catalog-grade"></select></div>
+            <div class="field"><label for="catalog-genre">Genre</label><select id="catalog-genre"></select></div>
+            <div class="field"><label for="catalog-kind">Jenis</label><select id="catalog-kind"></select></div>
+          </div>
+          <div class="result-row">
+            <p id="catalog-count" class="muted" role="status"></p>
+            <button id="catalog-reset" type="button" class="btn btn-soft" hidden>Reset Filter</button>
+          </div>
+        </div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+        <div id="catalog-empty" class="empty" hidden>
+          <p>Belum ada media yang cocok dengan filter ini. Coba ganti kata kunci atau buat media barunya langsung di Studio Prompt.</p>
+          <a class="btn btn-primary" href="#studio">Buka Studio Prompt</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-studio" class="container section" hidden>
+      <div class="studio-head">
+        <div>
+          <h1 tabindex="-1">Studio Generator Prompt</h1>
+          <p id="save-status" class="muted">Tersimpan otomatis di browser ini.</p>
+        </div>
+        <div class="preset-bar">
+          <div class="field"><label for="preset-select">Muat contoh atau preset</label><select id="preset-select"></select></div>
+          <button id="studio-new" type="button" class="btn btn-soft">Mulai Baru</button>
+          <button id="ai-open" type="button" class="btn btn-soft">Isi dengan AI</button>
+          <button id="word-quick" type="button" class="btn btn-primary">Unduh Word</button>
+        </div>
+      </div>
+
+      <div id="studio-tabs" class="steps" role="tablist" aria-label="Langkah penyusunan"></div>
+
+      <div class="segmented pane-toggle" role="group" aria-label="Panel">
+        <button id="pane-editor" type="button" aria-pressed="true">Formulir</button>
+        <button id="pane-preview" type="button" aria-pressed="false">Pratinjau</button>
+      </div>
+
+      <div id="studio-layout" class="studio-layout" data-pane="editor">
+        <div id="studio-start" class="starters">
+          <section class="panel" aria-labelledby="type-title">
+            <h2 id="type-title">Mau membuat apa?</h2>
+            <p class="muted">Pilih kategori, lalu tipenya. Formulir, dokumen, dan prompt menyesuaikan.</p>
+            <div id="type-categories" class="chips" role="group" aria-label="Kategori media"></div>
+            <p id="type-note"></p>
+            <div id="type-list" class="choices" role="group" aria-label="Tipe media"></div>
+          </section>
+          <section class="panel" id="import-zone" aria-labelledby="import-title">
+            <h2 id="import-title">Isi dari berkas mengajar</h2>
+            <p class="muted">Pilih atau seret ke sini CP, TP, ATP, RPP, silabus, atau bahan ajar dalam bentuk Word, PowerPoint, Excel, PDF, atau teks. Berkas dibaca di browser ini dan tidak diunggah. Gambar di dalamnya tidak ikut dibaca.</p>
+            <div class="chips">
+              <button id="import-pick" type="button" class="btn btn-primary">Pilih berkas</button>
+              <a class="btn btn-soft" href="./assets/templates/template-cp-tp-atp.docx" download>Unduh templat CP, TP, ATP (Word)</a>
+              <input id="import-file" type="file" multiple hidden accept=".docx,.pptx,.xlsx,.pdf,.txt,.md,.csv">
+            </div>
+            <ul id="import-files" class="file-list"></ul>
+            <p id="import-status" class="note" role="status"></p>
+            <div id="import-result" class="import-result"></div>
+          </section>
+        </div>
+
+        <div class="editor">
+          <div id="studio-panel" class="panel" role="tabpanel"></div>
+          <div class="step-nav">
+            <button id="studio-prev" type="button" class="btn btn-soft">Sebelumnya</button>
+            <button id="studio-next" type="button" class="btn btn-primary">Berikutnya</button>
+          </div>
+          <input id="scene-file" type="file" accept="image/*" hidden>
+          <input id="preset-file" type="file" accept=".json,application/json" hidden>
+          <datalist id="list-subjects"></datalist>
+          <datalist id="list-departments"></datalist>
+          <datalist id="list-models"></datalist>
+          <datalist id="list-image-styles"></datalist>
+          <datalist id="list-image-sources"></datalist>
+        </div>
+
+        <aside class="preview-pane" aria-label="Pratinjau">
+          <div class="segmented" role="group" aria-label="Isi pratinjau">
+            <button id="mode-dokumen" type="button" aria-pressed="true">Dokumen</button>
+            <button id="mode-prompt" type="button" aria-pressed="false">Prompt</button>
+            <button id="mode-storyboard" type="button" aria-pressed="false">storyboard.md</button>
+            <button id="mode-thumbnail" type="button" aria-pressed="false">Thumbnail</button>
+          </div>
+          <div id="preview-meter-row" class="meter">
+            <progress id="preview-meter" aria-labelledby="preview-meter-text"></progress>
+            <span id="preview-meter-text"></span>
+          </div>
+          <div id="preview-warning" class="warning" hidden>
+            <p id="preview-warning-text"></p>
+            <button id="preview-fill" type="button">Lengkapi otomatis</button>
+            <ul id="preview-missing"></ul>
+          </div>
+          <div id="preview-actions" class="preview-actions"></div>
+          <section id="preview-doc" class="paper" tabindex="0" aria-label="Pratinjau dokumen"></section>
+          <section id="preview-text" class="preview-text" tabindex="0" aria-label="Teks pratinjau" hidden></section>
+          <p id="preview-stats" class="preview-stats"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-panduan" class="container section guide" hidden>
+      <h1 tabindex="-1">Panduan Membuat Karya</h1>
+      <p class="muted">Lima langkah dari materi sampai tampil di katalog sekolah.</p>
+      <ol id="guide-steps" class="guide-steps"></ol>
+      <a class="btn btn-primary" href="#studio">Mulai di Studio Prompt</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong data-school="schoolName">SMK Tamansiswa Jetis Yogyakarta</strong>
+      <p class="muted" data-school="portalTagline"></p>
+    </div>
+  </footer>
+
+  <dialog id="detail-dialog" class="dialog" aria-labelledby="detail-title">
+    <form method="dialog" class="dialog-head"><h2 id="detail-title">Detail Media</h2><button type="submit" class="btn-icon" aria-label="Tutup">✕</button></form>
+    <div id="detail-body" class="dialog-body"></div>
+  </dialog>
+  <dialog id="player-dialog" class="dialog player" aria-labelledby="player-title">
+    <form method="dialog" class="dialog-head"><h2 id="player-title">Pemutar Media</h2><button type="submit" class="btn-icon" aria-label="Tutup">✕</button></form>
+    <div id="player-body" class="dialog-body"></div>
+  </dialog>
+  <dialog id="ai-dialog" class="dialog" aria-labelledby="ai-title">
+    <form method="dialog" class="dialog-head"><h2 id="ai-title">Isi dengan AI</h2><button type="submit" class="btn-icon" aria-label="Tutup">✕</button></form>
+    <p id="ai-intro" class="muted">AI-nya ada di situs lain: Anda membawa permintaan ke sana, lalu jawabannya ke sini.</p>
+    <fieldset id="ai-parts" class="repeater"><legend>1. Pilih bagian yang ditulis AI</legend></fieldset>
+    <div class="repeater">
+      <h3>2. Buka AI, tempel permintaannya (Ctrl+V), lalu kirim</h3>
+      <div id="ai-open-site" class="chips">
+        <a class="btn btn-primary" href="https://chatgpt.com/" target="_blank" rel="noopener">Buka ChatGPT</a>
+        <a class="btn btn-primary" href="https://gemini.google.com/" target="_blank" rel="noopener">Buka Gemini</a>
+        <a class="btn btn-primary" href="https://claude.ai/" target="_blank" rel="noopener">Buka Claude</a>
+        <button id="ai-copy" type="button" class="btn btn-soft">Salin saja</button>
+      </div>
+      <p id="ai-copied" class="muted" role="status"></p>
+    </div>
+    <div class="repeater">
+      <h3><label for="ai-answer">3. Salin jawaban AI, lalu tempel di sini (Ctrl+V)</label></h3>
+      <textarea id="ai-answer" class="code" rows="2" spellcheck="false" placeholder="Isinya langsung masuk begitu ditempel." aria-describedby="ai-error"></textarea>
+    </div>
+    <div class="dialog-actions">
+      <button id="ai-apply" type="button" class="btn btn-soft">Pakai jawaban ini</button>
+      <p id="ai-error" class="error" role="alert"></p>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <div id="print-area" class="paper"></div>
+
+  <!-- Script biasa, bukan ES Modules, supaya index.html bisa dibuka langsung dari folder (file://). -->
+  <script src="./data/schoolConfig.js"></script>
+  <script src="./data/catalogData.js"></script>
+  <script src="./data/mediaTypes.js"></script>
+  <script src="./data/designData.js"></script>
+  <script src="./data/promptPresets.js"></script>
+  <script src="./js/utils/dom.js"></script>
+  <script src="./js/utils/format.js"></script>
+  <script src="./js/modules/storage.js"></script>
+  <script src="./js/modules/promptEngine.js"></script>
+  <script src="./js/modules/flowchart.js"></script>
+  <script src="./js/modules/design.js"></script>
+  <script src="./js/modules/designDoc.js"></script>
+  <script src="./js/modules/docxWriter.js"></script>
+  <script src="./js/modules/storyboardGen.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/modules/pdfReader.js"></script>
+  <script src="./js/modules/fileReader.js"></script>
+  <script src="./js/modules/fileAnalysis.js"></script>
+  <script src="./js/modules/aiFill.js"></script>
+  <script src="./js/modules/exporter.js"></script>
+  <script src="./js/modules/catalogView.js"></script>
+  <script src="./js/modules/importView.js"></script>
+  <script src="./js/modules/aiView.js"></script>
+  <script src="./js/modules/designView.js"></script>
+  <script src="./js/modules/studioView.js"></script>
+  <script src="./js/modules/previewView.js"></script>
+  <script src="./js/modules/guideView.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

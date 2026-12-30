@@ -1,0 +1,63 @@
+/* Nilai dari docs/DESIGN.md */
+@font-face { font-family: "Space Grotesk"; font-weight: 600; font-display: swap; src: url("../assets/fonts/space-grotesk-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("../assets/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("../assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("../assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url("../assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --bg: #FAFAF8;
+  --card: #FFFFFF;
+  --surface: #F1F1EE;
+  --text: #13151A;
+  --text-muted: #6B7280;
+  --text-on-surface: #5B6270; /* text-muted yang lolos kontras AA di atas --surface */
+  --border: rgba(0, 0, 0, 0.07);
+  --primary: #13151A;
+  --on-primary: #FFFFFF;
+  --accent: #6D5EF5;
+  --accent-text: #6D5EF5;
+  --on-accent: #FFFFFF;
+  --accent-1: #EC4899;
+  --accent-2: #10B981;
+  --accent-3: #F59E0B;
+  --grid-line: rgba(0, 0, 0, 0.03);
+  /* DESIGN.md tidak punya warna status; pasangan amber ini dari lencana TITL di CONTENT.md. */
+  --warn-bg: #FEF3C7;
+  --warn-text: #92400E;
+
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", "SF Mono", Monaco, "Courier New", monospace;
+
+  --s-xxs: 4px; --s-xs: 8px; --s-sm: 12px; --s-md: 16px; --s-lg: 20px; --s-xl: 24px;
+  --s-xxl: 32px; --s-xxxl: 40px; --s-section: 48px; --s-band: 56px;
+  --r-xs: 12px; --r-sm: 16px; --r-full: 9999px;
+
+  --shadow-sm: rgba(0, 0, 0, 0.1) 0 4px 6px -1px, rgba(0, 0, 0, 0.1) 0 2px 4px -2px;
+  --shadow-md: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.1) 0 4px 6px -4px;
+  --shadow-xl: rgba(0, 0, 0, 0.25) 0 25px 50px -12px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E0F11;
+  --card: #1C1D1F;
+  --surface: #29292B;
+  --text: #F6F6F6;
+  --text-muted: #9E9E9F;
+  --text-on-surface: #B4B4B6;
+  --border: #353537;
+  --primary: #747F99;
+  --on-primary: #0B0B0C;
+  --accent-text: #A79EF9;
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --warn-bg: #3A2A0C;
+  --warn-text: #FCD98A;
+  --shadow-sm: none;
+  --shadow-md: none;
+}

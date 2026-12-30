@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f6b45">
+  <title>Misi Agripreneur</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="area">
+    <div id="stage">
+      <canvas id="world" role="img" aria-label="Desa Minamakmur dilihat dari atas"></canvas>
+
+      <div id="title" class="layer" hidden>
+        <h1 id="title-name" class="sr">Misi Agripreneur</h1>
+        <nav id="title-menu" aria-label="Menu utama"></nav>
+      </div>
+
+      <div id="hud" class="layer" hidden>
+        <div class="stats">
+          <p id="lives" class="pill"></p>
+          <p id="score" class="pill"></p>
+        </div>
+        <section id="banner" aria-label="Misi aktif">
+          <svg id="compass" viewBox="0 0 72 72" role="img" aria-label="Panduan Arah">
+            <circle cx="36" cy="36" r="33" fill="#fffaf0" stroke="#3a2a1e" stroke-width="4"/>
+            <g id="needle"><path d="M36 9 54 52 36 43 18 52Z" fill="#c2452d" stroke="#3a2a1e" stroke-width="4" stroke-linejoin="round"/></g>
+          </svg>
+          <div id="banner-text">
+            <p id="banner-chip"></p>
+            <h2 id="banner-title">Misi</h2>
+            <p id="banner-info"></p>
+          </div>
+        </section>
+        <div id="tools">
+          <button type="button" id="open-map" class="tool" aria-label="Peta desa (tombol M)">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12 18 7 30 12 42 7V36L30 41 18 36 6 41Z" fill="#8fd05c"/><path d="M18 7V36M30 12V41"/><path d="M30 17a6 6 0 0 1 6 6c0 5-6 10-6 10s-6-5-6-10a6 6 0 0 1 6-6Z" fill="#e5533d"/></svg>
+          </button>
+          <button type="button" id="open-guide" class="tool" aria-label="Cara bermain">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#35a6c9"/><path d="M18 19c0-8 12-8 12-1 0 5-6 5-6 10" stroke="#fff" stroke-width="5"/><circle cx="24" cy="34.500" r="3" fill="#fff" stroke="none"/></svg>
+          </button>
+          <button type="button" id="open-settings" class="tool" aria-label="Pengaturan">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 5h8l1.500 5.500 5.500 2.300 5-2.800 5 6-3.500 4.500V26l3.500 4.500-5 6-5-2.800-5.500 2.300L28 42h-8l-1.500-6-5.500-2.300-5 2.800-5-6L6.500 26v-5.500L3 16l5-6 5 2.800 5.500-2.300Z" fill="#ffc83d"/><circle cx="24" cy="23.500" r="6.500" fill="#fffaf0"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="stick" hidden><div id="stick-base"><div id="stick-knob"></div></div></div>
+      <button type="button" id="talk" hidden>Bicara</button>
+
+      <section id="dialog" role="dialog" aria-labelledby="dialog-name" hidden>
+        <div id="dialog-box">
+          <p id="dialog-who"><strong id="dialog-name"></strong><span id="dialog-role"></span></p>
+          <p id="dialog-text" aria-hidden="true"></p>
+          <p id="dialog-read" class="sr" aria-live="polite"></p>
+          <div id="dialog-foot">
+            <span id="dialog-page"></span>
+            <div id="dialog-choices"></div>
+          </div>
+        </div>
+        <canvas id="portrait" aria-hidden="true"></canvas>
+      </section>
+
+      <section id="panel" role="dialog" aria-labelledby="panel-title" hidden>
+        <header id="panel-head">
+          <button type="button" id="panel-back" class="btn cream">← Kembali ke Desa</button>
+          <h2 id="panel-title">Aktivitas</h2>
+          <p id="panel-step"></p>
+        </header>
+        <div id="panel-body"></div>
+        <footer id="panel-foot"></footer>
+      </section>
+
+      <div id="modal" hidden>
+        <div id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <h2 id="modal-title">Info</h2>
+          <button type="button" id="modal-close" aria-label="Tutup">×</button>
+          <div id="modal-body"></div>
+        </div>
+      </div>
+
+      <div id="notice" role="status"></div>
+      <p id="loading">Memuat desa…</p>
+    </div>
+
+    <div id="rotate" hidden>
+      <p>Putar perangkat ke mode lanskap untuk pengalaman terbaik.</p>
+      <button type="button" id="rotate-ok">Tetap main</button>
+    </div>
+  </main>
+  <noscript>Aktifkan JavaScript di browser untuk memainkan game ini.</noscript>
+
+  <script src="data.js"></script>
+  <script src="rules.js"></script>
+  <script src="art.js"></script>
+  <script src="world.js"></script>
+  <script src="scenes.js"></script>
+  <script src="audio.js"></script>
+  <script src="activities.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8f1015">
+  <title>Komponen Motor 3D</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="aplikasi" hidden>
+    <section id="panggung" aria-label="Motor 3D">
+      <canvas id="kanvas" tabindex="0" role="img" aria-label="Sepeda motor 3D. Tombol panah memutar motor, tombol tambah dan kurang mengatur jaraknya."></canvas>
+      <svg id="garis" aria-hidden="true"></svg>
+      <div id="penanda" aria-hidden="true"></div>
+      <p id="nama-tunjuk" aria-hidden="true" hidden></p>
+      <p id="petunjuk" hidden>Geser untuk memutar, ketuk untuk mengenali.</p>
+      <div id="alat" role="group" aria-label="Tampilan motor">
+        <button type="button" id="sisi-kanan">Kanan</button>
+        <button type="button" id="sisi-kiri">Kiri</button>
+        <div id="alat-urai"><label for="urai">Urai</label><input type="range" id="urai" min="0" max="100" value="0"></div>
+      </div>
+    </section>
+
+    <section id="lemari" aria-label="Materi dan kegiatan">
+      <header id="kepala">
+        <h1 id="judul">Komponen Motor</h1>
+        <button type="button" id="suara" aria-pressed="true" aria-label="Suara">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor" stroke="none"/><path class="bunyi" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="bisu" d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+        </button>
+      </header>
+      <nav id="tab" aria-label="Kegiatan">
+        <button type="button" data-mode="kenali">Kenali</button>
+        <button type="button" data-mode="rakit">Rakit</button>
+        <button type="button" data-mode="uji">Uji</button>
+      </nav>
+      <div id="isi" tabindex="-1"></div>
+      <p id="kabar" class="sr" role="status"></p>
+    </section>
+  </main>
+
+  <div id="muat"><p id="muat-teks">Menyiapkan motor…</p><noscript>Aktifkan JavaScript di browser untuk membuka media ini.</noscript></div>
+
+  <script src="lib/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="rules.js"></script>
+  <script src="model.js"></script>
+  <script src="scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
